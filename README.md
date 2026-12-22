@@ -1,6 +1,8 @@
-# Process Monitoring & Suspicious Process Detector
+# Process Monitoring & Suspicious Process Detector for Linux
 
-A Python-based process monitoring API that lists running system processes, reports resource usage, and identifies processes that exceed configured CPU or memory thresholds.
+A FastAPI and Python application for monitoring processes on Linux and WSL environments. It reads process information through `psutil`, reports CPU and memory usage, and generates alerts when configurable thresholds are exceeded.
+
+The application uses Linux process data from the `/proc` interface through `psutil`. Running with a regular user account allows access to the user's processes; elevated privileges may be required to inspect processes owned by other users.
 
 ## Features
 
@@ -10,13 +12,19 @@ A Python-based process monitoring API that lists running system processes, repor
 - Saves generated reports to `reports/report.json`.
 - Exposes monitoring data through a FastAPI REST API.
 
-## Requirements
+## Linux Requirements
 
-- Linux or WSL
+- Linux distribution or WSL
 - Python 3.9 or newer
-- `psutil`
-- `fastapi`
-- `uvicorn`
+- `python3-venv` for Debian and Ubuntu-based distributions
+- Network access for package installation and API requests
+
+Install Python and virtual environment support on Debian or Ubuntu:
+
+```bash
+sudo apt update
+sudo apt install -y python3 python3-venv python3-pip
+```
 
 ## Installation
 
@@ -27,7 +35,7 @@ git clone https://github.com/shivamm070402/Process-Monitoring-Suspicious-Process
 cd Process-Monitoring-Suspicious-Process-Detector
 ```
 
-Create and activate a virtual environment:
+Create and activate an isolated Python environment:
 
 ```bash
 python3 -m venv venv
@@ -40,16 +48,17 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-## Run the API
+## Run the API on Linux
 
 ```bash
-uvicorn main:app --reload
+python3 -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
-Open:
+Open locally:
 
 - Swagger UI: `http://127.0.0.1:8000/docs`
 - API root: `http://127.0.0.1:8000`
+- On WSL, use `http://localhost:8000` from Windows if port forwarding is available.
 
 ## API Endpoints
 
@@ -63,6 +72,7 @@ Open:
 Example:
 
 ```bash
+curl http://127.0.0.1:8000/
 curl http://127.0.0.1:8000/processes
 curl http://127.0.0.1:8000/processes/1
 curl http://127.0.0.1:8000/report
