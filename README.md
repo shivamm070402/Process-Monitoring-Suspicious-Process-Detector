@@ -7,8 +7,9 @@
 
 A beginner-level Linux process monitoring application built with Python and FastAPI. It retrieves live process information through `psutil`, identifies processes that exceed fixed CPU or memory thresholds, and exposes the data through REST API endpoints.
 
-**Project level:** Beginner  
-**Duration:** 2–3 days  
+**Project level:** Beginner
+
+**Duration:** 2–3 days
 **Primary environment:** Linux / WSL
 
 ## Table of Contents
@@ -173,7 +174,8 @@ python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload
 
 ### 1. API Status
 
-**Method:** `GET`  
+**Method:** `GET`
+
 **Endpoint:** `/`
 
 Example:
@@ -192,7 +194,8 @@ Example response:
 
 ### 2. List Processes
 
-**Method:** `GET`  
+**Method:** `GET`
+
 **Endpoint:** `/processes`
 
 Returns an array of process objects for the processes successfully read during the request.
@@ -223,7 +226,8 @@ Processes that disappear or become inaccessible during enumeration are skipped. 
 
 ### 3. Process Details
 
-**Method:** `GET`  
+**Method:** `GET`
+
 **Endpoint:** `/processes/{pid}`
 
 Returns basic details for a valid process PID.
@@ -257,7 +261,8 @@ Only `psutil.NoSuchProcess` is handled in this endpoint. Invalid PID formatting 
 
 ### 4. Generate JSON Report
 
-**Method:** `GET`  
+**Method:** `GET`
+
 **Endpoint:** `/report`
 
 Collects current process data, identifies threshold alerts, saves the report to `reports/report.json`, and returns the report as JSON.
